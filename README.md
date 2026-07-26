@@ -1,6 +1,6 @@
 A guide on how to **download** and **install** mods in **Grand Theft Auto V** (focused on singleplayer).
 
-[**View Guide On TMC (Recommended Due To Better Formatting)**](https://blog.moddingcommunity.com/how-to-install-mods-in-gta-v/)
+[**View Guide On TMC (Recommended Due To Better Formatting)**](https://moddingcommunity.com/blog/how-to-install-mods-in-gta-v/)
 
 Modding is extremely powerful in Grand Theft Auto V (5) and gaming in general. GTA V mods are community-made modifications that allow you to alter gameplay. Mods can range from allowing you to fly/run incredibly fast to improving the game quality itself via better models, textures, or code.
 

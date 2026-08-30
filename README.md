@@ -1,4 +1,4 @@
-A full guide on how to **download** and **install** mods in **Grand Theft Auto V (GTA V)** for PC, specifically the **legacy edition**. The guide is written for *Windows*, though I did manage to get mods loading on my *Linux* laptop through **Proton** and **Wine**.
+A full guide on how to **download** and **install** mods in **Grand Theft Auto V (GTA V)** for PC. The guide is written for *Windows*, though I did manage to get mods loading on my *Linux* laptop through **Proton** and **Wine**. We've only included in-depth instructions with screenshots for the **legacy** edition of the game. However, we've added notes for **Enhanced** as well, which may be found [here](#legacy-vs-enhanced)!
 
 [**View Guide On TMC (Recommended Due To Better Formatting)**](https://moddingcommunity.com/blog/how-to-install-mods-in-gta-v/)
 
@@ -29,6 +29,7 @@ I'll be honest, I was never big on the GTA singleplayer missions. What actually 
         - [Getting started](#getting-started)
             - [ASI Loader](#asi-loader)
 - [Notes](#notes)
+    - [Legacy vs Enhanced](#legacy-vs-enhanced)
     - [Virtual Keys](#virtual-keys)
 - [Troubleshooting](#troubleshooting)
 - [Conclusion](#conclusion)
@@ -42,7 +43,7 @@ I'll be honest, I was never big on the GTA singleplayer missions. What actually 
 
 **WARNING** - Never load mods in **GTA Online**. Rockstar bans for it and they don't care that you only meant to use it in singleplayer. Script Hook V actually closes the game for you if it detects Online, which is a nice safety net, but don't rely on it - keep your modded install for singleplayer only.
 
-**NOTE** - Since March 2025 there are two separate PC versions of GTA V - **Legacy** (the original) and **Enhanced**. This guide targets **Legacy**, which is what the vast majority of mods still target. Nexus Mods even splits them into separate game pages, so double check which one a mod is listed under before downloading.
+**NOTE** - Since March 2025 there are two separate PC versions of GTA V - **Legacy** (the original) and **Enhanced**. This guide targets **Legacy**, which is what the vast majority of mods still target. Nexus Mods even splits them into separate game pages, so double check which one a mod is listed under before downloading. See [Legacy vs Enhanced](#legacy-vs-enhanced) for what changes if you're on Enhanced.
 
 ## Backup Your Files
 Before you touch anything, **back up your game folder and saves**. GTA V modding involves dropping `.dll` and `.asi` files straight into the game directory, and a bad one can stop the game launching entirely.
@@ -471,6 +472,25 @@ The first time you open it, OpenIV offers to create the `mods` folder.
 - Keep mods to **singleplayer only**. Rockstar bans for modded GTA Online sessions and there's no appeal worth relying on.
 - Add mods a few at a time. When something breaks, you'll actually know what caused it.
 - If you plan on switching between modded and vanilla regularly, it's worth keeping a copy of your unmodded loose files somewhere so you can swap them back quickly.
+
+### Legacy vs Enhanced
+This guide covers the **legacy edition** of GTA V. In March 2025, Rockstar released **GTA V Enhanced** as a completely separate install on PC, and I only had Legacy set up while writing this, so everything above was done on Legacy.
+
+I was hoping the two would be close enough that one set of instructions would cover both. They're a lot closer than they were at launch, but they aren't the same. The general shape is identical - you still need an ASI loader and Script Hook V, `.asi` files still go in the game root, .NET mods still go in `scripts\`, and you still want a `mods` folder rather than editing the real archives. What changes is that every tool is a different build, and the mods themselves are not interchangeable.
+
+Here's what's different at the time of writing.
+
+* **Script Hook V** - the official build supports Enhanced now (there was a compatibility update in March 2026 targeting Enhanced build `1.0.1013.17`). Same tool, different download. You can't reuse the Legacy one.
+* **ScriptHookVDotNet** - you'll want the [ScriptHookVDotNetEnhanced](https://github.com/dev-Akdelay/ScriptHookVDotNetEnhanced) fork rather than the nightly builds used above. It works as a drop-in replacement for both editions, and scripts built for Legacy generally run as-is unless they rely on their own memory patterns.
+* **OpenIV.asi doesn't work on Enhanced at all.** It's been replaced by [OpenRPF](https://www.gta5-mods.com/tools/openrpf-openiv-asi-for-gta-v-enhanced), which does the same `mods` folder redirection. Setup differs slightly since you create `mods\update\` and copy `update.rpf` plus the `x64` folder in yourself.
+* **Asset mods are not cross-compatible.** Legacy (gen8) files will crash Enhanced (gen9). Vehicles, maps, and textures have to be built for Enhanced or converted with CodeWalker, which rules out a big chunk of what's currently on 5mods.
+* **FiveM doesn't support Enhanced**, which is a large part of why plenty of people went back to Legacy.
+
+Simple texture, clothing, and sound swaps often carry over without much trouble. ENB presets and script mods generally need an Enhanced-specific update.
+
+**NOTE** - I haven't tested any of the above myself since I only have Legacy installed, so treat the version numbers as approximate. Enhanced modding has moved quickly and is still moving, so check each tool's own page before installing anything.
+
+If you're picking between the two purely for modding, Legacy is still the safer bet. It's what the overwhelming majority of mods target and what the tooling has over a decade of history with. Enhanced is the better-looking version if you mostly play vanilla.
 
 ### Virtual Keys
 When changing key mappings in trainers or other mods, you'll need to use **virtual key codes** rather than the name of the key itself. These are the numbers Windows uses to identify each key on your keyboard, and they're what the config files expect.

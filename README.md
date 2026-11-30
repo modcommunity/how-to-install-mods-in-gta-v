@@ -22,6 +22,7 @@ I'll be honest, I was never big on the GTA singleplayer missions. What actually 
         - [Vortex](#vortex)
     - [Manually (Most Common)](#manually-most-common)
     - [Using Vortex (Mod Manager)](#using-vortex-mod-manager)
+    - [Installing With The GameSpice App (Experimental)](#installing-with-the-gamespice-app-experimental)
 - [Other Tools](#other-tools)
     - [GTA V Mod Manager from 5mods](#gta-v-mod-manager-from-5mods)
     - [OpenIV](#openiv)
@@ -341,6 +342,41 @@ Finally, the **Health check** page reviews your setup.
 ![The Health Check Page](https://github.com/modcommunity/how-to-install-mods-in-gta-v/raw/main/images/vortex_healthy.png)
 
 1. **Healthy status!**: A green **Health check passed** means Vortex is happy. If something's actually wrong it'll explain it here, which is a better first stop than digging through logs.
+
+### Installing With The GameSpice App (Experimental)
+There is another route, and it is ours. [**GameSpice**](https://gamespice.net) is our **open source** gaming platform (games, mods, servers and addons), and the [GameSpice App](https://gamespice.net/app) is its desktop home. It manages mods per game with **sandboxes**: named mod sets, each with its own load order and deploy method, switchable without re-downloading anything.
+
+**It is experimental and only partly tested.** GTA V is in its supported games list, but none of the per-game mod deployments have been verified yet, so use it **alongside** Vortex, not instead of it. It is open source (GPL 3.0) on [GitHub](https://github.com/gamespice-platform/app); bugs and requests go in [the issue tracker](https://github.com/gamespice-platform/app/issues).
+
+**Install it**
+
+* **Linux**: one line, no root.
+
+```bash
+curl -fsSL https://gamespice.net/install.sh | sh
+```
+
+* **Windows**: `setup.exe` or `setup.msi` from the [releases page](https://github.com/gamespice-platform/app/releases). The portable build does not register the launcher or the `gs://` link handler.
+* **macOS**: the `.dmg` from the same releases page.
+
+**Add a mod**
+
+The app does not download from 5mods (or another site this guide uses) itself, so you fetch the file the way you normally would and hand it over.
+
+1. Download the mod archive from 5mods (or another site this guide uses) in your browser.
+2. In the app, **import** it by dragging it onto the window or using the import dialog. It lands in your library as a local mod and is placed where the rules for GTA V say.
+
+![GameSpice App importing a downloaded mod archive](https://raw.githubusercontent.com/modcommunity/how-to-install-mods-in-gta-v/main/images/gamespice-import-mod.webp)
+
+3. Open the imported mods list to enable, disable and reorder mods.
+
+![GameSpice App imported mods list](https://raw.githubusercontent.com/modcommunity/how-to-install-mods-in-gta-v/main/images/gamespice-local-mods.webp)
+
+4. Put the mods in a sandbox to keep sets separate (for example a clean one and a modded one), then launch from the app.
+
+![GameSpice App sandboxes](https://raw.githubusercontent.com/modcommunity/how-to-install-mods-in-gta-v/main/images/gamespice-sandboxes.webp)
+
+**Scope:** `.asi` and `.dll` plugins go into the game root and scripts (`.lua`, `.cs`, or an archive of them) into `scripts`. Only direct deployment is offered. The app does not install Script Hook V or OpenIV for you, so set those up first as described above. Mods are for single player only: never go into GTA Online with mods deployed, and use the sandbox's purge to put the game folder back first.
 
 ## Other Tools
 ### GTA V Mod Manager from 5mods
